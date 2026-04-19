@@ -6,12 +6,12 @@ WalletGenerator class for generating Web3 wallet mnemonics, seeds, and addresses
 
 from typing import Dict, List, Optional
 
-from ...core.derivation import KeyDerivation
-from ...core.mnemonic import MnemonicGenerator
-from ...core.seed import SeedGenerator
-from ...utils.output import OutputFormatter
-from ...utils.validation import MnemonicValidator
-from ...utils.wordlists import WordlistManager
+from src.core.derivation import KeyDerivation
+from src.core.mnemonic import MnemonicGenerator
+from src.core.seed import SeedGenerator
+from src.utils.output import OutputFormatter
+from src.utils.validation import MnemonicValidator
+from src.utils.wordlists import WordlistManager
 
 
 class WalletGenerator:
@@ -185,7 +185,7 @@ class WalletGenerator:
 
     def _handle_card_split(self, mnemonic: str, params: Dict) -> Dict:
         """处理卡片分割 - 按PRD错位分散算法"""
-        from ...core.card_split import CardSplitter
+        from src.core.card_split import CardSplitter
 
         splitter = CardSplitter()
         num_cards = params.get("num_cards", 3)
@@ -210,7 +210,7 @@ class WalletGenerator:
     def _handle_shamir_split(self, mnemonic: str, params: Dict) -> Dict:
         """处理Shamir分片生成 - 最优实现"""
         try:
-            from ...core.shamir import ShamirSecretSharing
+            from src.core.shamir import ShamirSecretSharing
 
             shamir = ShamirSecretSharing()
             threshold = params.get("threshold", 3)

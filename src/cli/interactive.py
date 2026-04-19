@@ -173,7 +173,7 @@ def prompt_missing_params(args) -> Dict:
 
 def interactive_mode() -> Dict:
     """交互式模式 - 增强版本"""
-    from ..core.derivation import KeyDerivation
+    from src.core.derivation import KeyDerivation
 
     print("🔐 Web3钱包助记词生成器 - 交互式模式（英文版）")
     print("=" * 60)

@@ -9,8 +9,8 @@ from typing import List, Optional
 
 def handle_card_split_mode(mnemonic, total_cards, output_path, display_only):
     """处理卡片分割模式"""
-    from ...core.card_split import CardSplitter
-    from ...utils.output import OutputFormatter
+    from src.core.card_split import CardSplitter
+    from src.utils.output import OutputFormatter
 
     card_splitter = CardSplitter()
     split_result = card_splitter.split_to_cards(mnemonic, total_cards)
@@ -37,7 +37,7 @@ def handle_card_split_mode(mnemonic, total_cards, output_path, display_only):
 
 def handle_card_recovery(args):
     """Handle card recovery from user input"""
-    from ...core.card_split import CardSplitter, CardSplit
+    from src.core.card_split import CardSplitter, CardSplit
 
     print("\n=== 卡片分割恢复模式 ===")
     cards = []
@@ -108,7 +108,7 @@ def handle_card_recovery(args):
 
 def _parse_card_from_content(content: str) -> 'CardSplit':
     """Parse CardSplit from markdown file content"""
-    from ...core.card_split import CardSplit
+    from src.core.card_split import CardSplit
 
     # Expected format: "Card N: word1 XXXX word3 ..." in content
     match = re.search(r'Card\s+(\d+):\s+(.*?)(?:\n|$)', content, re.IGNORECASE)
@@ -133,7 +133,7 @@ def _parse_card_from_content(content: str) -> 'CardSplit':
 
 def _build_card_from_words(words_str: str, total_cards: int, card_index: int) -> 'CardSplit':
     """Build CardSplit from raw words string"""
-    from ...core.card_split import CardSplit
+    from src.core.card_split import CardSplit
 
     words = words_str.split()
     card_id = card_index + 1
@@ -151,7 +151,7 @@ def _build_card_from_words(words_str: str, total_cards: int, card_index: int) ->
 
 def _build_card_from_display_format(display_str: str, total_cards: int, card_index: int) -> 'CardSplit':
     """Build CardSplit from display format (with XXXX placeholders)"""
-    from ...core.card_split import CardSplit
+    from src.core.card_split import CardSplit
 
     words = display_str.split()
     masked_positions = [i for i, w in enumerate(words) if w == "XXXX"]

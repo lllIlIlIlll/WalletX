@@ -1,0 +1,2 @@
+[console_scripts]
+walletx = src.main:main

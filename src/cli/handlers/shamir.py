@@ -34,7 +34,7 @@ def handle_shamir_split_mode(mnemonic, threshold, total_shares, output_path, dis
         print("✓ 已记录密码短语")
 
     try:
-        from ...core.shamir import ShamirSecretSharing
+        from src.core.shamir import ShamirSecretSharing
 
         shamir = ShamirSecretSharing()
 
@@ -87,7 +87,7 @@ def handle_shamir_split_mode(mnemonic, threshold, total_shares, output_path, dis
                     output_path = f"dist/shamir_shares_{threshold}of{total_shares}.md"
 
                 # 生成分片文件内容
-                from ...utils.output import OutputFormatter
+                from src.utils.output import OutputFormatter
                 formatter = OutputFormatter()
 
                 recovery_info = {
@@ -136,8 +136,8 @@ def _smart_recovery_from_mnemonics(share_mnemonics, threshold, total_shares, ori
         List[ShamirShare]: 连续ID组合的分片列表（最常见的情况）
     """
     from itertools import permutations
-    from ...core.mnemonic import MnemonicGenerator
-    from ...core.shamir import ShamirSecretSharing, ShamirShare
+    from src.core.mnemonic import MnemonicGenerator
+    from src.core.shamir import ShamirSecretSharing, ShamirShare
 
     print(f"🔍 正在智能分析分片...")
     print("⚠️  重要数学现实提醒：")
@@ -243,8 +243,8 @@ def _smart_recovery_from_mnemonics(share_mnemonics, threshold, total_shares, ori
 
 def handle_shamir_recovery(args):
     """处理Shamir分片恢复 - 增强版本，包含验证码验证"""
-    from ...core.shamir import ShamirSecretSharing
-    from ...core.mnemonic import MnemonicGenerator
+    from src.core.shamir import ShamirSecretSharing
+    from src.core.mnemonic import MnemonicGenerator
 
     print("\n=== Shamir分片恢复模式 ===")
 
