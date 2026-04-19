@@ -1,5 +1,8 @@
 # WalletX .gitignore
 
+# Git worktrees
+.worktrees/
+
 # 分布目录 - 包含敏感助记词文件
 dist/
 !dist/.gitkeep
