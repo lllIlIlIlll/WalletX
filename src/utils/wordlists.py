@@ -21,12 +21,21 @@ class WordlistManager:
     从官方BIP-39词表文件加载和管理标准词汇表，提供词汇验证、搜索和信息查询功能。
     """
 
+    # Class-level shared state
+    _instance = None
+    _english_wordlist = None
+
     def __init__(self):
         """初始化词汇表管理器"""
-        self._english_wordlist = self._load_english_wordlist()
+        if WordlistManager._english_wordlist is None:
+            WordlistManager._english_wordlist = self._load_english_wordlist()
+        self._english_wordlist = WordlistManager._english_wordlist
 
     def _load_english_wordlist(self) -> List[str]:
         """从官方BIP-39英语词表文件加载词汇表"""
+        if WordlistManager._english_wordlist is not None:
+            return WordlistManager._english_wordlist
+
         # 获取当前文件的目录
         current_dir = os.path.dirname(os.path.abspath(__file__))
         # 构建BIP39词表文件路径
